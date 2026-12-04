@@ -203,7 +203,7 @@ app.get('/api/ride/status/:province/:rideId', async (req, res) => {
 app.get('/api/ride/pending/:province', async (req, res) => {
   try {
     const { province } = req.params;
-    const ridesRef = db.ref(`rides/${province}`);
+    const ridesRef = db.ref(`ride_requests/${province}`);
     
     // ดึงข้อมูลทั้งหมดในจังหวัดนั้น
     const snapshot = await ridesRef.once('value');
